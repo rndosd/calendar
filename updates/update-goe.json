@@ -1,8 +1,16 @@
 {
-    "version":  "0.6.9",
-    "file":  "goe-messenger-calendar-patch-0.6.9.zip",
-    "sha256":  "b27c6761d335e3a8ee66a0bd05846b2a01d4a83a3b1f3793b93203463e1cf49e",
+    "version":  "0.7.0",
+    "file":  "goe-messenger-calendar-patch-0.7.0.zip",
+    "sha256":  "9e7ec570bd641ba3298949600a4ffb2f40861b414a524bc080605dfeafefe8b2",
     "changes":  [
+                    {
+                        "version":  "0.7.0",
+                        "date":  "2026-12-02",
+                        "items":  [
+                                      "쪽지가 많이 쌓여도 새 쪽지를 확인할 때 달력이 덜 멈춥니다.",
+                                      "업무 제목이나 수업 메모를 쓰는 중에 새 쪽지가 들어와도 쓰던 글과 커서 자리가 그대로 남습니다."
+                                  ]
+                    },
                     {
                         "version":  "0.6.9",
                         "date":  "2026-12-01",

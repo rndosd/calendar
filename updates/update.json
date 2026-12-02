@@ -1,8 +1,16 @@
 {
-    "version":  "0.6.9",
-    "file":  "brity-messenger-calendar-patch-0.6.9.zip",
-    "sha256":  "9aca6026170a9efb05e78be7068ce7b74bbf48ff008142015b1dfa0c31999eb7",
+    "version":  "0.7.0",
+    "file":  "brity-messenger-calendar-patch-0.7.0.zip",
+    "sha256":  "a927e1e34a3616ff84d376442fa90441812e6ab8ba0d05ffce9f7e38321c142d",
     "changes":  [
+                    {
+                        "version":  "0.7.0",
+                        "date":  "2026-12-02",
+                        "items":  [
+                                      "쪽지가 많이 쌓여도 새 쪽지를 확인할 때 달력이 덜 멈춥니다.",
+                                      "업무 제목이나 수업 메모를 쓰는 중에 새 쪽지가 들어와도 쓰던 글과 커서 자리가 그대로 남습니다."
+                                  ]
+                    },
                     {
                         "version":  "0.6.9",
                         "date":  "2026-12-01",
