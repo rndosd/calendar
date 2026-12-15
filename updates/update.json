@@ -1,8 +1,16 @@
 {
-    "version":  "0.7.1",
-    "file":  "brity-messenger-calendar-patch-0.7.1.zip",
-    "sha256":  "e1875004f9f736f4543ae21a9b4f6d7fefd304867f6084c4f530ec036542358a",
+    "version":  "0.7.2",
+    "file":  "brity-messenger-calendar-patch-0.7.2.zip",
+    "sha256":  "aa852807c68213d91b51221e4985d47909dde6708e8f09e7ebf4555598437d35",
     "changes":  [
+                    {
+                        "version":  "0.7.2",
+                        "date":  "2026-12-11",
+                        "items":  [
+                                      "쪽지를 프로젝트로 보내면 Codex 첫 메시지 맨 위와 Claude Code의 새 채팅 이름에 쪽지 업무 제목이 들어갑니다.",
+                                      "Google Antigravity CLI를 설치해 쓰고 있다면 ‘프로젝트에서 시작’이나 ‘프로젝트로 보내기’에서 골라 쪽지와 첨부를 열 수 있습니다."
+                                  ]
+                    },
                     {
                         "version":  "0.7.1",
                         "date":  "2026-12-10",

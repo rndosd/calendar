@@ -1,8 +1,16 @@
 {
-    "version":  "0.7.1",
-    "file":  "goe-messenger-calendar-patch-0.7.1.zip",
-    "sha256":  "8069be782f4cfa9ff3f05c1c13a8498ae03dd4e7f81d40c42f4383025d9f2fab",
+    "version":  "0.7.2",
+    "file":  "goe-messenger-calendar-patch-0.7.2.zip",
+    "sha256":  "cf30a86945be9cd400798e0fe6f753b20e7c05b42dbb58676ea1c34c56812896",
     "changes":  [
+                    {
+                        "version":  "0.7.2",
+                        "date":  "2026-12-11",
+                        "items":  [
+                                      "쪽지를 프로젝트로 보내면 Codex 첫 메시지 맨 위와 Claude Code의 새 채팅 이름에 쪽지 업무 제목이 들어갑니다.",
+                                      "Google Antigravity CLI를 설치해 쓰고 있다면 ‘프로젝트에서 시작’이나 ‘프로젝트로 보내기’에서 골라 쪽지와 첨부를 열 수 있습니다."
+                                  ]
+                    },
                     {
                         "version":  "0.7.1",
                         "date":  "2026-12-10",
