@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쪽지 9통 직접 체험 · 메신저 캘린더</title>
+<meta name="description" content="브리티·GOE 메신저 쪽지에서 할 일과 마감을 찾아 달력에 모아 주는 Windows 앱">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="demo.css?v=3">
+<link rel="stylesheet" href="desk.css?v=10">
+<script defer src="demo.js?v=4"></script>
+</head>
+<body>
+<header class="wrap bar demo-bar"><a class="brand" href="index.html"><img src="mark.svg" width="37" height="37" alt="">메신저 캘린더</a>
+<a href="index.html#features">← 소개로 돌아가기</a></header>
+<main><div class="soft"><section class="wrap demo" id="demo" aria-labelledby="demo-title">
+    <p class="demo-kicker">직접 눌러 보기 · 1분</p>
+    <h2 id="demo-title">출근했더니 <span style="white-space:nowrap">안 읽은 쪽지가 9통.</span></h2>
+    <p class="demo-intro">가상 쪽지로 체험해 보세요. 쪽지를 가져온 뒤 아래 다섯 가지를 해 보세요.</p>
+    <noscript><p>브라우저에서 자바스크립트를 켜면 샘플 쪽지로 체험할 수 있습니다.</p></noscript>
+    <ol class="dm-missions" id="dm-missions" hidden>
+      <li data-m="import"><i></i><span>쪽지 9통 가져오기</span></li>
+      <li data-m="file"><i></i><span>오늘 마감 열고 첨부 양식 보기</span></li>
+      <li data-m="reply"><i></i><span>연수 회신 답장 받아 보기</span></li>
+      <li data-m="done"><i></i><span>끝낸 일 체크하기</span></li>
+      <li data-m="search"><i></i><span>‘양식’ 검색으로 지난달 쪽지 찾기</span></li>
+    </ol>
+    <div class="dm-stage" id="dm-stage" hidden>
+      <section class="dm-messenger" aria-label="가상 브리티 메신저 쪽지함">
+        <header><b>브리티 메신저</b><span>쪽지함 · 가상</span><em id="dm-unread">9</em></header>
+        <ul id="dm-inbox"></ul>
+      </section>
+      <section class="dm-app" aria-label="메신저 캘린더 체험 화면">
+        <div class="dm-titlebar"><img src="img/app.svg" alt="">브리티 메신저 캘린더<span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <div class="dm-head">
+          <strong>브리티 메신저 캘린더</strong>
+          <span class="dm-progress" id="dm-progress" role="status" aria-live="polite"></span>
+          <button type="button" class="dm-get" id="dm-import">브리티에서 가져오기</button>
+        </div>
+        <div class="dm-body">
+          <aside class="dm-side">
+            <label class="dm-search"><span class="sr">업무·쪽지 검색</span><input id="dm-search" type="search" placeholder="업무·쪽지 검색" autocomplete="off"></label>
+            <p class="dm-date" id="dm-date"></p>
+            <div class="dm-tabs" id="dm-tabs"></div>
+            <div class="dm-list" id="dm-list"></div>
+          </aside>
+          <div class="dm-main">
+            <div class="dm-month"><b id="dm-month"></b><span class="dm-view"><i>월간</i><i>목록</i></span></div>
+            <div class="dm-grid" id="dm-grid"></div>
+            <p class="dm-legend"><span>☐ 마감</span><span>● 일정</span><span class="p">기간</span><span class="r">● 중요</span></p>
+          </div>
+          <section class="dm-detail" id="dm-detail" aria-label="업무 자세히" hidden></section>
+          <div class="dm-viewer" id="dm-viewer" hidden></div>
+        </div>
+        <div class="dm-toast" id="dm-toast" role="status" aria-live="polite"></div>
+      </section>
+      <p class="dm-coach" id="dm-coach" role="status" aria-live="polite" hidden></p>
+    </div>
+    <p class="dm-note" id="dm-note" hidden>샘플은 미리 정해 둔 결과를 보여 줘요. 실제 앱에서는 연결한 AI가 쪽지를 읽고 나눕니다.</p>
+    <div class="dm-finish" id="dm-finish" hidden>
+      <div>
+        <h3>9통을 다 열지 않아도, 할 일은 다 챙겼어요.</h3>
+        <p>할 일 4개와 일정 2개는 날짜에 맞춰 들어갔고, 재안내 쪽지는 같은 일로 묶였어요. 공사 안내와 결산 공유는 할 일 목록에 끼어들지 않았고요.</p>
+      </div>
+      <div class="dm-finish-btns"><a class="main" href="index.html#get">내 PC에 받기</a><button type="button" id="dm-restart">처음부터 다시</button></div>
+    </div>
+  </section>
+  </div>
+</main>
+</body></html>

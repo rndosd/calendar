@@ -5,228 +5,81 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>메신저 캘린더 · 브리티·GOE 쪽지에서 할 일 찾기</title>
 <meta name="description" content="브리티·GOE 메신저 쪽지에서 할 일과 마감을 찾아 달력에 모아 주는 Windows 앱">
-<link rel="icon" href="img/app.svg">
-<link rel="stylesheet" href="style.css?v=links">
-<link rel="stylesheet" href="cover.css?v=7">
-<link rel="stylesheet" href="demo.css?v=3">
-</head>
-<body>
+<link rel="icon" href="mark.svg">
 
-<header class="hero" data-skin="minimal">
-  <a class="logo" href="#"><img src="img/app.svg" alt="">메신저 캘린더</a>
-  <nav>
-    <a href="#features">기능</a>
-    <a href="#start">시작하기</a>
-    <a href="guide.html">설명서</a>
-    <a href="#faq">도움말</a>
-    <a class="get" href="#get">받기</a>
-  </nav>
+<link rel="stylesheet" href="desk.css?v=10">
+<script defer src="desk.js?v=10"></script>
 
-  <div class="shot">
-    <div class="titlebar"><img src="img/app.svg" alt="">브리티 메신저 캘린더<span class="ctl"><i class="min"></i><i class="max"></i><i class="x"></i></span></div>
-    <img id="cover-preview" src="img/hero-tight.webp" alt="미니멀 스킨을 적용한 메신저 캘린더 화면" width="2880" height="1400">
-  </div>
-  <div class="shade"></div>
-  <div class="light" aria-hidden="true"></div>
+<noscript><style>.bar .menu,.choices,.chapters,.sort,.slips{display:none}.papers:not(.written) .letter{visibility:visible}.caption{min-height:0} @media(max-width:900px){.bar{height:auto;padding:12px 0}.bar nav{position:static;width:100%;display:flex;flex-wrap:wrap;box-shadow:none}}</style></noscript></head>
+<body id="top">
+<header class="wrap bar"><a class="brand" href="#top"><img src="mark.svg" width="37" height="37" alt="">메신저 캘린더</a>
 
-  <div class="hero-copy">
-    <p class="hero-question">쪽지 정리 귀찮으셨나요?</p>
-    <h1><span>쌓인 쪽지,</span> <span>할 일과 일정으로</span> <b>알아서 정리해 드려요.</b></h1>
-    <p class="sub">브리티·GOE 쪽지를 앱이 읽고, <span style="white-space:nowrap">해야 할 일과 날짜만</span> 골라 달력에 올려요.</p>
-    <a class="hero-demo" href="#demo">샘플 쪽지 9통 정리해 보기 <span aria-hidden="true">↓</span></a>
-    <fieldset class="cover-choices" hidden>
-      <legend>앱 스킨 구경하기</legend>
-      <div class="cover-options">
-        <label><input type="radio" name="cover-skin" value="minimal" data-preview="img/hero-tight.webp" checked><span>미니멀</span></label>
-        <label><input type="radio" name="cover-skin" value="cute" data-preview="img/cover-cute.webp"><span>파스텔</span></label>
-        <label><input type="radio" name="cover-skin" value="retro" data-preview="img/cover-retro.webp"><span>레트로</span></label>
-        <label><input type="radio" name="cover-skin" value="diary" data-preview="img/cover-diary.webp"><span>다이어리</span></label>
-      </div>
-    </fieldset>
-  </div>
 
-  <div class="corner get-card" id="get">
-    <div class="get-head"><h2>무료로 받기</h2></div>
-    <p>Windows 10·11<br>ZIP을 풀어 실행한 뒤 AI와 메신저를 연결하세요.</p>
-    <a class="main" data-dl="brity" href="https://github.com/rndosd/brity-assistant-public/releases/download/v0.6.3/brity-messenger-calendar-windows-x64-0.6.3.zip"><img src="img/app.svg" alt="">브리티 메신저용<span>ZIP ↓</span></a>
-    <a class="sub2" data-dl="goe" href="https://github.com/rndosd/goe-messenger-calendar/releases/download/v0.6.3/goe-messenger-calendar-windows-x64-0.6.3.zip"><img src="img/goe-app.svg" alt="">GOE 메신저용<span>ZIP ↓</span></a>
-  </div>
-
-  <a class="corner video-card" id="feature-video" href="https://youtu.be/txckUF8Gg6w" data-youtube-id="txckUF8Gg6w" data-video-title="기능 소개 영상" aria-haspopup="dialog">
-    <div class="thumb">
-      <span class="play" aria-hidden="true"></span>
-      <span class="label"><b>기능 소개 영상</b>브리티·GOE 메신저 캘린더</span>
-      <span class="time">1:54</span>
-    </div>
-  </a>
-</header>
-
-<dialog class="feature-player" id="feature-player" aria-labelledby="feature-player-title">
-  <div class="feature-player-header">
-    <h2 id="feature-player-title">기능 소개 영상</h2>
-    <form method="dialog"><button type="submit" autofocus>닫기</button></form>
-  </div>
-  <div class="feature-player-screen"></div>
-  <a class="feature-player-link" target="_blank" rel="noopener noreferrer">유튜브에서 보기 ↗</a>
-</dialog>
-
+<button class="menu" aria-controls="navigation" aria-label="메뉴" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><nav id="navigation" aria-label="주 메뉴"><a href="#features">주요 기능</a><a href="demo.html">직접 체험</a><a href="#start">설치 방법</a><a href="guide.html">사용 설명서</a><a href="#faq">자주 묻는 질문</a><button id="mobile-copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7h9q2 0 2 2v11H8V9q0-2 2-2M4 16H3V3h12v1"/></svg> 링크 복사</button></nav><a class="btn small" href="#get"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> 무료 다운로드</a></header>
 <main>
-  <section class="wrap demo" id="demo" aria-labelledby="demo-title">
-    <p class="demo-kicker">직접 눌러 보기 · 1분</p>
-    <h2 id="demo-title">출근했더니 <span style="white-space:nowrap">안 읽은 쪽지가 9통.</span></h2>
-    <p class="demo-intro">실제 앱과 같은 화면이에요. 쪽지를 가져온 뒤 아래 다섯 가지를 해 보세요.</p>
-    <noscript><p>브라우저에서 자바스크립트를 켜면 샘플 쪽지로 체험할 수 있습니다.</p></noscript>
-    <ol class="dm-missions" id="dm-missions" hidden>
-      <li data-m="import"><i></i><span>쪽지 9통 가져오기</span></li>
-      <li data-m="file"><i></i><span>오늘 마감 열고 첨부 양식 보기</span></li>
-      <li data-m="reply"><i></i><span>연수 회신 답장 받아 보기</span></li>
-      <li data-m="done"><i></i><span>끝낸 일 체크하기</span></li>
-      <li data-m="search"><i></i><span>‘양식’ 검색으로 지난달 쪽지 찾기</span></li>
-    </ol>
-    <div class="dm-stage" id="dm-stage" hidden>
-      <section class="dm-messenger" aria-label="가상 브리티 메신저 쪽지함">
-        <header><b>브리티 메신저</b><span>쪽지함 · 가상</span><em id="dm-unread">9</em></header>
-        <ul id="dm-inbox"></ul>
-      </section>
-      <section class="dm-app" aria-label="메신저 캘린더 체험 화면">
-        <div class="dm-titlebar"><img src="img/app.svg" alt="">브리티 메신저 캘린더<span class="ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
-        <div class="dm-head">
-          <strong>브리티 메신저 캘린더</strong>
-          <span class="dm-progress" id="dm-progress" role="status" aria-live="polite"></span>
-          <button type="button" class="dm-get" id="dm-import">브리티에서 가져오기</button>
-        </div>
-        <div class="dm-body">
-          <aside class="dm-side">
-            <label class="dm-search"><span class="sr">업무·쪽지 검색</span><input id="dm-search" type="search" placeholder="업무·쪽지 검색" autocomplete="off"></label>
-            <p class="dm-date" id="dm-date"></p>
-            <div class="dm-tabs" id="dm-tabs"></div>
-            <div class="dm-list" id="dm-list"></div>
-          </aside>
-          <div class="dm-main">
-            <div class="dm-month"><b id="dm-month"></b><span class="dm-view"><i>월간</i><i>목록</i></span></div>
-            <div class="dm-grid" id="dm-grid"></div>
-            <p class="dm-legend"><span>☐ 마감</span><span>● 일정</span><span class="p">기간</span><span class="r">● 중요</span></p>
-          </div>
-          <section class="dm-detail" id="dm-detail" aria-label="업무 자세히" hidden></section>
-          <div class="dm-viewer" id="dm-viewer" hidden></div>
-        </div>
-        <div class="dm-toast" id="dm-toast" role="status" aria-live="polite"></div>
-      </section>
-      <p class="dm-coach" id="dm-coach" role="status" aria-live="polite" hidden></p>
-    </div>
-    <p class="dm-note" id="dm-note" hidden>샘플은 미리 정해 둔 결과를 보여 줘요. 실제 앱에서는 연결한 AI가 쪽지를 읽고 나눕니다.</p>
-    <div class="dm-finish" id="dm-finish" hidden>
-      <div>
-        <h3>9통을 다 열지 않아도, 할 일은 다 챙겼어요.</h3>
-        <p>할 일 4개와 일정 2개는 날짜에 맞춰 들어갔고, 재안내 쪽지는 같은 일로 묶였어요. 공사 안내와 결산 공유는 할 일 목록에 끼어들지 않았고요.</p>
-      </div>
-      <div class="dm-finish-btns"><a class="main" href="#get">내 PC에 받기</a><button type="button" id="dm-restart">처음부터 다시</button></div>
-    </div>
-  </section>
+<div class="paper">
+<section class="wrap hero">
+<div class="copy">
+<h1>쪽지는 쌓여도,<br><em>하루는 가볍게.</em></h1>
+<p>브리티·GOE 쪽지에서 할 일과 마감을 찾아<br>AI가 달력에 정리해 줘요.</p>
+<div class="actions"><button class="btn phone-copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7h9q2 0 2 2v11H8V9q0-2 2-2M4 16H3V3h12v1"/></svg> PC에서 열 링크 복사</button><a class="btn" href="#get"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> 무료 다운로드</a><a class="btn ghost" href="#feature-video"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 9l5 3-5 3z"/></svg> 60초 영상 보기</a></div>
+<small>Windows 64비트 전용　·　AI 계정 별도 연결</small>
+</div>
+<div class="desk">
+<div class="scene" id="scene">
+<div class="cup"></div><div class="pencil"></div>
+<div class="calendar" hidden><b>5월 <span>이번 주 할 일</span></b><div class="days"><button data-day="11">11 월</button><button data-day="12">12 화</button><button data-day="13">13 수</button></div></div>
+<div class="note n0" data-date="12" style="--r:-8deg;--x:6%;--y:1%"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></svg>연구부</span><b>도서 신청</b><strong>12일까지</strong></div><div class="note n1" data-date="11" style="--r:7deg;--x:51%;--y:6%"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></svg>교무부</span><b>회의 자료 제출</b><strong>11일까지</strong></div><div class="note n2" data-date="12" style="--r:4deg;--x:17%;--y:26%"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></svg>과학부</span><b>교구 수요 조사</b><strong>12일까지</strong></div><div class="note n3" data-date="13" style="--r:-6deg;--x:54%;--y:36%"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></svg>학년부</span><b>체험학습 회의</b><strong>13일까지</strong></div><div class="note n4" data-date="12" style="--r:-4deg;--x:9%;--y:55%"><span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM2 6l10 7L22 6"/></svg>상담부</span><b>상담 시간 확정</b><strong>12일까지</strong></div><div class="note n5" data-date="" style="--r:7deg;--x:62%;--y:61%"><span>□ </span><b>교실 게시판 <br>꾸미기</b></div>
+</div>
+<div class="sort"><button id="arrange" aria-controls="scene" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4Q10 12 2 13Q10 14 10 22Q11 14 18 13Q11 12 10 4ZM19 2v6m-3-3h6"/></svg><span>쪽지 정리해 보기</span></button><small role="status">체험용 예시</small></div>
+</div></section></div>
+<section id="feature-video" class="mint">
+<div class="wrap pair">
+<div class="film-heading"><b class="tag">소개 영상</b><h2>쌓인 쪽지가 <br>달력이 되는 60초.</h2></div>
+<div class="chapters"><button data-time="14"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 9l5 3-5 3z"/></svg>쪽지가 달력으로<time>00:14</time></button><button data-time="25"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 9l5 3-5 3z"/></svg>오늘 할 일 한눈에<time>00:25</time></button><button data-time="34"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 9l5 3-5 3z"/></svg>쪽지로 가정통신문 만들기<time>00:34</time></button></div>
+<div class="player"><video controls playsinline preload="none" poster="img/film.jpg" src="messenger-calendar.mp4" aria-label="메신저 캘린더 60초 소개 영상"></video><button class="play-film" hidden aria-label="소개 영상 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3L22 12L6 21Z"/></svg></button></div>
+</div></section>
+<section id="features" class="wrap block centered">
+<b class="tag">실제 앱 화면</b><h2>출근하면 오늘 마감부터 보여요.</h2>
+<div class="choices screens" role="group" aria-label="화면 선택"><button data-shot="today" aria-pressed="true">오늘 할 일</button><button data-shot="today-detail" aria-pressed="false">쪽지와 첨부</button><button data-shot="widget-table" aria-pressed="false">작은 달력</button><button data-shot="themes" aria-pressed="false">화면 꾸미기</button></div>
+<div class="caption"><div class="choices themes" hidden role="group" aria-label="테마 선택"><button data-skin="today" aria-pressed="false">기본</button><button data-skin="skin-chalk" aria-pressed="true">칠판</button><button data-skin="skin-diary" aria-pressed="false">다이어리</button><button data-skin="skin-woodland" aria-pressed="false">숲</button><button data-skin="skin-evening" aria-pressed="false">저녁</button><button data-skin="skin-cute" aria-pressed="false">귀여운</button></div>
 
-  <section class="wrap rows" id="features" aria-labelledby="features-title">
-    <h2 class="features-title fade" id="features-title">쌓인 쪽지, 앱이<br>알아서 정리해 줘요.</h2>
-    <article class="row fade">
-      <div class="text">
-        <p class="k">쪽지 자동 정리</p>
-        <h3>제출 기한을<br>따로 적을 필요가 없어요.</h3>
-        <p>브리티·GOE와 AI를 연결해 두면, 새 쪽지에서 할 일과 날짜를 찾아 달력에 올려요. 같은 요청이 다시 오면 한 건으로 묶어 줘요.</p>
-        <figure class="task-example" aria-label="쪽지에서 오늘 할 일로 바뀌는 예시">
-          <blockquote>체험학습 계획서를 오늘 오후 4시 30분까지 제출해 주세요.</blockquote>
-          <span class="task-example-arrow" aria-hidden="true">↓</span>
-          <figcaption><strong>오늘 오후 4:30</strong> 체험학습 계획서 제출</figcaption>
-        </figure>
-      </div>
-      <div class="pic pic-today"><img src="img/feature-today.webp" width="1380" height="700" alt="오늘 할 일 목록에 표시된 체험학습 계획서 제출과 오른쪽 11월 달력" loading="lazy"></div>
-    </article>
-    <article class="row fade">
-      <div class="text">
-        <p class="k">원문과 첨부파일</p>
-        <h3>할 일을 열면,<br>붙어 온 양식도 보여요.</h3>
-        <p>달력에서 <strong>체험학습 계획서 제출</strong>을 누르면 쪽지 원문과 첨부 양식이 함께 나와요. 파일 이름을 누르면 양식이 열려요.</p>
-      </div>
-      <div class="pic pic-note"><img src="img/feature-note.webp" width="650" height="598" alt="쪽지 원문 바로 아래에 표시된 샘플 선거 결과 첨부파일" loading="lazy"></div>
-    </article>
-  </section>
+<p id="explain" aria-live="polite">해야 할 일만 날짜별로 모여요.</p></div>
+<div class="frame" data-mode="today"><div class="capture"><img id="shot" loading="lazy" src="img/app-today.webp" alt="날짜별 할 일 목록"></div>
+<button class="inspect" hidden aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14l7 7M4 9a6 6 0 1 0 12 0 6 6 0 0 0-12 0M7 9h6m-3-3v6"/></svg> 크게 보기</button>
+<button class="hotspot" hidden>쪽지 원문 보기 ↗</button></div>
+<dialog id="large" aria-label="앱 화면 확대"><div><b></b><button aria-label="확대 닫기"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><section tabindex="0" aria-label="확대 화면"><img alt=""></section></dialog>
+<a class="btn ghost trial" href="demo.html" id="demo">쪽지 9통 직접 체험하기 →</a></section>
+<div class="stationery"><section class="wrap pair work">
+<div><b class="tag">문서 작업</b><h2>흩어진 쪽지로 <br>가정통신문까지.</h2>
+<p>일정과 준비물, 안전 수칙이 따로 와도 괜찮아요. 필요한 쪽지만 모아 AI에 가정통신문 작성을 맡겨 보세요.</p></div>
+<div class="letter-demo">
+<div class="papers" id="papers">
+<div class="slips"><div class="slip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v11a5 5 0 0 0 10 0V5a3 3 0 0 0-6 0v10a1 1 0 0 0 2 0V6"/></svg><span>일정</span><b>5월 20일 오전 9시<br>학교 출발</b></div><div class="slip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v11a5 5 0 0 0 10 0V5a3 3 0 0 0-6 0v10a1 1 0 0 0 2 0V6"/></svg><span>준비물</span><b>물과 모자<br>편한 운동화</b></div><div class="slip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v11a5 5 0 0 0 10 0V5a3 3 0 0 0-6 0v10a1 1 0 0 0 2 0V6"/></svg><span>안전 수칙</span><b>이동할 때는<br>짝과 함께</b></div></div>
+<article class="letter"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v11a5 5 0 0 0 10 0V5a3 3 0 0 0-6 0v10a1 1 0 0 0 2 0V6"/></svg><h3>현장체험학습 가정통신문</h3><div class="greeting">학부모님께</div>
+<dl><div><dt>일정</dt><dd>5월 20일(수) 오전 9시에 학교에서 출발해요.</dd></div>
+<div><dt>준비물</dt><dd>물과 모자를 챙기고 편한 운동화를 신어 주세요.</dd></div>
+<div><dt>안전 수칙</dt><dd>이동할 때는 짝과 함께 걸어요.</dd></div></dl></article>
+</div>
+<div class="sort"><button id="compose" aria-controls="papers" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H5V3h1m8 0v6h5M9 13h6M9 17h4"/></svg><span>가정통신문 만들기</span></button><small>체험용 예시</small></div></div></section>
+</div>
+<section class="block centered get" id="get"><div class="wrap"><h2>메신저 캘린더, 무료로 시작해요.</h2>
+<a class="cost-example" href="#faq-cost">쪽지 1,000통 정리에 <strong>약 1,000원</strong> <small>(AI API 기준)</small></a>
+<button id="copy" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 7h9q2 0 2 2v11H8V9q0-2 2-2M4 16H3V3h12v1"/></svg> PC에서 열 링크 복사</button><div class="actions"><a class="btn" data-dl="brity" href="https://github.com/rndosd/brity-assistant-public/releases/download/v0.7.6/brity-messenger-calendar-windows-x64-0.7.6.zip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>브리티 메신저용 받기</a><a class="btn" data-dl="goe" href="https://github.com/rndosd/goe-messenger-calendar/releases/download/v0.7.6/goe-messenger-calendar-windows-x64-0.7.6.zip"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>GOE 메신저용 받기</a></div>
 
-  <section class="wrap more fade">
-    <h2>이럴 때도 써 보세요</h2>
-    <div class="list">
-      <div><h3>지난달 양식, 파일 이름으로 찾아요</h3><p>‘학급 운영’처럼 기억나는 단어만 검색해도 그 파일이 붙은 쪽지를 찾을 수 있어요.</p></div>
-      <div><h3>‘참석합니다’ 한마디로 답장 초안을 받아요</h3><p>보낼 말을 짧게 적으면 받은 쪽지에 맞춰 답장을 써 줘요. 읽어 보고 복사해서 보내면 돼요.</p></div>
-      <div><h3>내일 할 일은 집에서도 확인해요</h3><p>구글 캘린더를 연결해 두면 휴대폰 달력에서도 볼 수 있어요.</p></div>
-      <div><h3>회의 메모에서 할 일만 골라 달력에 올려요</h3><p>메모를 붙여 넣으면 앱이 할 일을 뽑아 줘요. 내용과 날짜를 확인하고 필요한 것만 등록하세요.</p></div>
-      <div><h3>매주 금요일에 할 일은 한 번만 적어요</h3><p>반복으로 등록해 두면 금요일마다 할 일에 올라와요.</p></div>
-      <div><h3>학교 행사와 급식도 같은 달력에서 봐요</h3><p>학교를 골라 두면 학사일정과 오늘 급식이 업무 달력에 함께 나와요.</p></div>
-    </div>
-  </section>
-
-  <section class="start" id="start">
-    <div class="wrap start-grid fade">
-      <div>
-        <h2>처음 실행하기</h2>
-        <ol>
-          <li><div><b>ZIP 받기</b><span><a href="#get">무료로 받기</a>에서 쓰고 있는 메신저의 ZIP 버튼을 누르세요.</span></div></li>
-          <li><div><b>압축 풀기</b><span>다운로드 폴더에서 ZIP을 마우스 오른쪽 버튼으로 누르고 ‘모두 압축 풀기’를 선택하세요.</span></div></li>
-          <li><div><b>캘린더 열기</b><span>압축을 푼 폴더에서 메신저 캘린더를 두 번 누르세요. 앱에서 ‘AI 연결’, ‘메신저 연결’ 순으로 진행하세요.</span></div></li>
-        </ol>
-      </div>
-      <div>
-        <a class="yt" id="install-video" href="https://youtu.be/zS4569-bP3Y" data-youtube-id="zS4569-bP3Y" data-video-title="설치 영상 · GOE 화면 예시" aria-haspopup="dialog" aria-describedby="install-brity"><span>설치 영상 보기 · GOE 화면 예시</span></a>
-        <p class="install-note" id="install-brity"><strong>브리티를 쓰신다면</strong> 메신저의 환경설정 → 일반 → 뷰 모드를 <strong>원 뷰</strong>로 바꿔 두세요.</p>
-        <p class="install-note"><strong>AI 연결</strong>에는 본인 OpenAI API 키가 필요해요.<br><a href="https://platform.openai.com/api-keys">API 키 발급 ↗</a> · <a href="#faq-cost">비용은 얼마나 드나요?</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap faq" id="faq">
-    <h2>도움말</h2>
-    <details id="faq-cost"><summary>비용이 드나요?</summary><p>캘린더는 무료예요. 쪽지를 정리하는 AI 비용만 본인 OpenAI 계정에 충전한 잔액에서 쓴 만큼 빠져요. 처음 충전은 5달러부터 할 수 있고, 쪽지 1,000통 정리에 약 1달러가 들어요(예시, 쪽지 길이와 사용량에 따라 달라요). 남은 잔액은 다른 API 작업에도 쓸 수 있어요.<br><a href="https://platform.openai.com/settings/organization/billing/overview">결제 설정 ↗</a> · <a href="guide.html#openai-setup">비용과 연결 방법</a></p></details>
-    <details><summary>쪽지 내용이 AI 학습에 쓰이나요?</summary><p>아니요. OpenAI는 API로 받은 자료를 AI 학습에 쓰지 않아요(<a href="https://openai.com/enterprise-privacy/">OpenAI 안내 ↗</a>). 캘린더는 날짜와 할 일을 뽑을 때만 쪽지의 제목·보낸 사람·본문·첨부 이름을 <b>내 OpenAI 계정</b>으로 보내고, OpenAI에 대화로 저장하지 않는 설정으로 보내요. 가져온 쪽지는 내 PC에 저장돼요.</p></details>
-    <details><summary>업데이트는 어떻게 하나요?</summary><p>새 업데이트가 나오면 캘린더 위쪽에 <b>업데이트</b> 단추가 보여요. 누르면 캘린더가 잠깐 꺼졌다 다시 켜지고, 업무와 쪽지는 그대로 남아요. 무엇이 바뀌었는지는 업데이트 뒤 처음 켤 때 보여 줘요.</p></details>
-    <details><summary>‘Windows의 PC 보호’ 화면이 떠요</summary><p>개인이 만든 앱이라 처음 실행할 때 한 번 나와요. <b>추가 정보</b>를 누른 뒤 <b>실행</b>을 누르세요.</p></details>
-    <details><summary>메신저는 켜져 있는데 쪽지를 못 가져와요</summary><p>쓰는 메신저에 로그인한 창을 그대로 두고 캘린더에서 <b>브리티 연결</b> 또는 <b>GOE 메신저 연결</b>을 누르세요. 브리티는 뷰 모드가 <b>원 뷰</b>여야 쪽지를 읽을 수 있어요.</p></details>
-    <details><summary>쪽지는 가져왔는데 달력에 날짜가 안 떠요</summary><p>위쪽 <b>AI 연결</b>에서 <b>연결 시험 및 저장</b>까지 마치세요. 이미 가져온 쪽지는 <b>할 일</b> 목록 위의 <b>AI로 정리</b>를 눌러 정리할 수 있어요.</p></details>
-    <details><summary>캘린더가 켜지자마자 꺼져요</summary><p>같은 ZIP을 <b>새 폴더</b>에 다시 풀어 실행해 보세요. 그래도 꺼지면 <a href="https://github.com/rndosd/brity-assistant-public#켜지지-않을-때">진단 도구 사용법</a>대로 만든 <b>캘린더-진단.txt</b>를 제작자에게 보내 주세요.</p></details>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <p class="big">쓰고 있는 메신저에 맞춰 받으세요</p>
-    <div class="btns"><a class="main" data-dl="brity" href="https://github.com/rndosd/brity-assistant-public/releases/download/v0.6.3/brity-messenger-calendar-windows-x64-0.6.3.zip">브리티 메신저용 받기</a><a class="sub2" data-dl="goe" href="https://github.com/rndosd/goe-messenger-calendar/releases/download/v0.6.3/goe-messenger-calendar-windows-x64-0.6.3.zip">GOE 메신저용 받기</a></div>
-    <div class="links"><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="https://github.com/rndosd/brity-assistant-public">GitHub</a><span>교육청·메신저 회사와 관계없는 개인 제작 앱</span></div>
-  </div>
-</footer>
-
-<script>
-const shot = location.search.includes('shot');
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-document.querySelectorAll('.fade').forEach(el => shot ? el.classList.add('in') : io.observe(el));
-</script>
-<script>
-// 도움말 링크(#faq-…)를 누르거나 그 주소로 들어오면 해당 항목을 펼친다.
-const openFaq = id => { const d = id && id.startsWith("#faq-") && document.querySelector(id); if (d && d.tagName === "DETAILS") d.open = true; };
-document.querySelectorAll("a[href^=\"#faq-\"]").forEach(a => a.addEventListener("click", () => openFaq(a.getAttribute("href"))));
-openFaq(location.hash);
-</script>
-<script src="cover.js?v=3" defer></script>
-<script src="demo.js?v=3" defer></script>
-<script>
-// 새 릴리스가 있으면 받기 단추를 최신 ZIP으로 연결한다.
-(async () => {
-  const repos = { brity: ['brity-assistant-public', 'brity-messenger-calendar-windows-x64-'], goe: ['goe-messenger-calendar', 'goe-messenger-calendar-windows-x64-'] };
-  for (const [key, [repo, prefix]] of Object.entries(repos)) {
-    try {
-      const r = await fetch('https://api.github.com/repos/rndosd/' + repo + '/releases/latest');
-      if (!r.ok) continue;
-      const rel = await r.json();
-      const asset = rel.assets.find(a => a.name.startsWith(prefix) && a.name.endsWith('.zip'));
-      if (!asset) continue;
-      document.querySelectorAll('[data-dl="' + key + '"]').forEach(a => { a.href = asset.browser_download_url; });
-    } catch {}
-  }
-})();
-</script>
-</body>
-</html>
+</div></section>
+<section id="start" class="wrap" aria-label="설치 방법"><div class="setup-row"><details><summary>처음 설치하는 방법</summary>
+<ol><li>사용하는 메신저에 맞는 <a href="#get">ZIP 파일</a>을 받으세요.</li><li>파일을 우클릭하고 ‘모두 압축 풀기’를 선택하세요.</li><li>메신저 캘린더를 열고 AI와 메신저를 연결하세요.</li></ol>
+<p class="fine" id="install-brity"><strong>브리티를 쓰신다면</strong> 메신저의 환경설정 → 일반 → 뷰 모드를 <strong>원 뷰</strong>로 바꿔 두세요.</p>
+<a href="guide.html#openai-setup">AI 연결 방법 ↗</a>　<a href="https://platform.openai.com/api-keys">API 키 발급 ↗</a></details>
+<a id="install-video" href="https://youtu.be/zS4569-bP3Y" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 9l5 3-5 3z"/></svg> 설치 영상 보기 · GOE 화면 예시 ↗</a></div></section>
+<section class="wrap block faq" id="faq"><h2>자주 묻는 질문</h2>
+<details id="faq-cost"><summary>비용이 드나요?</summary><p>앱은 무료예요. AI를 API로 연결하면 쪽지 1,000통을 정리하는 데 약 1,000원이 들어요. 앱의 예상 금액으로, 실제 비용은 쪽지 길이와 연결 방식에 따라 달라져요. <a href="https://platform.openai.com/settings/organization/billing/overview">OpenAI 결제 설정 ↗</a></p></details>
+<details><summary>AI 계정 없이도 쓸 수 있나요?</summary><p>네, AI를 연결하지 않아도 쪽지를 가져올 수 있고, 제목이 날짜 없는 할 일로 저장돼요. 나중에 AI를 연결한 뒤 목록 위의 <b>AI로 정리</b>를 누르면 이미 가져온 쪽지에서도 날짜와 할 일을 찾아 줘요.</p></details>
+<details><summary>쪽지 내용은 어디로 가나요?</summary><p>가져온 쪽지는 내 PC에 저장돼요. AI로 정리하면 제목, 보낸 사람, 본문, 첨부 이름 등이 연결한 외부 AI 서비스에 전달돼요. 사용 전에 학교의 정보 보호 지침과 서비스의 데이터 처리 정책을 확인하세요. <a href="https://openai.com/enterprise-privacy/">OpenAI 안내 ↗</a></p></details>
+<details><summary>교육청 공식 앱인가요? 학교에서 써도 되나요?</summary><p>개인이 만든 비공식 앱이에요. 학교마다 프로그램 설치와 외부 AI 사용 기준이 다르니 설치 전에 학교 정보 보호 지침을 먼저 확인해 주세요. 허용 범위가 확실하지 않으면 전산 담당자에게 문의해 주세요.</p></details>
+<details><summary>Windows에서 실행을 차단하면 어떻게 하나요?</summary><p>파일 출처와 학교 보안 정책을 먼저 확인하세요. 차단이 계속되면 전산 담당자에게 문의하세요.</p></details>
+<a class="support" href="guide.html#trouble">설치 후 문제 해결과 업데이트 방법 →</a>
+</section></main>
+<footer><div class="wrap"><a class="brand" href="#top"><img src="mark.svg" width="37" height="37" alt="">메신저 캘린더</a><a href="guide.html">사용 설명서</a><a href="privacy.html">개인정보처리방침</a><a href="terms.html">이용약관</a><a href="https://github.com/rndosd/brity-assistant-public">GitHub</a><span>교육청·메신저 회사와 관계없는 개인 제작 앱</span></div></footer>
+</body></html>

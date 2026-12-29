@@ -310,7 +310,7 @@
 
     if (S.reply?.id === id) {
       const r = el('div', 'dm-reply');
-      r.append(el('h5', '', '답장 초안'));
+      r.append(el('h5', '', '답장 내용'));
       const opts = el('div', 'dm-intents');
       opts.append(el('span', '', '하고 싶은 말'));
       (REPLIES[id] || REPLY_DEFAULT).forEach(([label], i) => {
@@ -319,7 +319,7 @@
         opts.append(b);
       });
       r.append(opts);
-      const ta = el('textarea', 'dm-draft'); ta.rows = 4; ta.value = S.reply.text; ta.id = 'dm-draft'; ta.setAttribute('aria-label', '답장 초안');
+      const ta = el('textarea', 'dm-draft'); ta.rows = 4; ta.value = S.reply.text; ta.id = 'dm-draft'; ta.setAttribute('aria-label', '답장 내용');
       r.append(ta);
       const row2 = el('div', 'dm-d-btns');
       row2.append(btn('dm-btn ghost', '다시 다듬기', { act: 'again' }), btn('dm-btn solid', '답장 복사', { act: 'copy' }));
@@ -330,7 +330,7 @@
     const foot = el('div', 'dm-d-foot');
     if (S.memo[id] == null) foot.append(btn('dm-link', '+ 메모', { act: 'memo' }));
     if (t.type === 'todo' && !done && S.reply?.id !== id) foot.append(btn('dm-btn', '답장 쓰기', { act: 'reply' }));
-    foot.append(btn('dm-btn', '프로젝트에서 시작', { act: 'project' }));
+    foot.append(btn('dm-btn', 'AI로 문서 만들기', { act: 'project' }));
     box.append(foot);
   }
 
@@ -517,7 +517,7 @@
         toast('복사했어요. 메신저 답장 창에 붙여 넣으면 끝이에요.');
         return;
       }
-      case 'project': toast('실제 앱에서는 이 쪽지와 첨부를 Codex나 Claude Code로 넘겨 초안을 맡길 수 있어요.'); return;
+      case 'project': toast('실제 앱에서는 쪽지와 첨부파일을 골라 AI에 문서 작성을 요청할 수 있어요.'); return;
     }
   });
   function openFile(n) {
